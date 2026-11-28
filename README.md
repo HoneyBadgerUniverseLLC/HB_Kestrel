@@ -1,3 +1,5 @@
+<p align="center"><img src="hb-classic-banner.svg" alt="HB Computers — The Kestrel virtual computer family; Honey Badger Universe" width="960"></p>
+
 # HB Computers — The Kestrel
 
 Two fictional home computers — one from 1982, one from 1992 — and the emulator
