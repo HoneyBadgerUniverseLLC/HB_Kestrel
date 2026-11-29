@@ -179,6 +179,8 @@ K_DOSSAVE   = KERNAL+$2D    ; ZP_DSKPTR = start, ZP_DSKEND = end
 K_DOSDELETE = KERNAL+$30
 K_DOSSTATUS = KERNAL+$33    ; -> A = 0 or an error code
 K_FORMAT    = KERNAL+$36
+K_DOSLOCK   = KERNAL+$39    ; name at DOSNAME -> A = 0, or an error code
+K_DOSUNLOCK = KERNAL+$3C    ; name at DOSNAME -> A = 0, or an error code
 
 ; ---------------------------------------------------------------------------
 ; DOS constants
@@ -199,3 +201,4 @@ ERR_NO_DISK     = 1
 ERR_NOT_FOUND   = 2
 ERR_NO_ROOM     = 3
 ERR_DISK        = 4
+ERR_FILE_LOCKED = 5

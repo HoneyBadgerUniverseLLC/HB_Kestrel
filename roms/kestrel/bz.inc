@@ -172,6 +172,7 @@ E_CANT_CONTINUE     = 20
 E_NO_FILE           = 21
 E_NOT_YET           = 22
 E_TYPE_MISMATCH     = 23
+E_LOCKED            = 24
 
 ; ---------------------------------------------------------------------------
 ; Control codes used by the printing code

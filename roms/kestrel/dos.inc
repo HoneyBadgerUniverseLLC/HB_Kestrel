@@ -242,7 +242,14 @@ DOSCATALOG_NAME:
         INY
         CPY #DOS_NAME_LEN
         BNE DOSCATALOG_NAME
+        LDY #13                 ; the separator: a space, or * when locked
+        LDA (ZP_PTR2),Y
+        BNE DOSCATALOG_STAR
         LDA #32
+        BNE DOSCATALOG_SEP
+DOSCATALOG_STAR:
+        LDA #42                 ; '*'
+DOSCATALOG_SEP:
         JSR CHROUT
         LDY #10
         LDA (ZP_PTR2),Y
@@ -351,6 +358,13 @@ DOSSAVE:
         JSR FINDINNER
         CMP #$FF
         BEQ DOSSAVE_SLOT
+        LDY #13                 ; a locked file is never written over
+        LDA (ZP_PTR2),Y
+        BEQ DOSSAVE_REPLACE
+        LDA #ERR_FILE_LOCKED
+        STA ZP_DSKSTAT
+        RTS
+DOSSAVE_REPLACE:
         PHA                     ; the entry index, across the walk of its sectors
         JSR ENTRYPTR
         JSR FREECHAIN           ; which leaves ZP_PTR2 on the last sector it freed
@@ -567,6 +581,13 @@ DOSDELETE:
         JSR FINDINNER
         CMP #$FF
         BEQ DOSDELETE_MISSING
+        LDY #13                 ; a locked file is not deleted
+        LDA (ZP_PTR2),Y
+        BEQ DOSDELETE_FREE
+        LDA #ERR_FILE_LOCKED
+        STA ZP_DSKSTAT
+        RTS
+DOSDELETE_FREE:
         JSR ENTRYPTR
         JSR FREECHAIN
         JSR CLEARENTRY
@@ -582,6 +603,46 @@ DOSDELETE_MISSING:
         STA ZP_DSKSTAT
         RTS
 DOSDELETE_ERR:
+        LDA #ERR_DISK
+        STA ZP_DSKSTAT
+        RTS
+
+; ---------------------------------------------------------------------------
+; File protection
+; ---------------------------------------------------------------------------
+
+; DOSLOCK / DOSUNLOCK: set or clear the lock bit (entry byte 13) on the file
+; named at DOSNAME. A locked file refuses SAVE-over and DELETE, and CATALOG
+; marks it with an asterisk. A = 0 on success, or an error code.
+
+DOSLOCK:
+        LDA #1
+        BNE DOSPROTECT
+DOSUNLOCK:
+        LDA #0
+DOSPROTECT:
+        STA ZP_TMP4
+        JSR READVOL
+        BNE DOSPROTECT_ERR
+        JSR READDIR
+        BNE DOSPROTECT_ERR
+        JSR FINDINNER
+        CMP #$FF
+        BEQ DOSPROTECT_MISSING
+        JSR ENTRYPTR
+        LDY #13
+        LDA ZP_TMP4
+        STA (ZP_PTR2),Y
+        JSR WRITEDIR
+        BNE DOSPROTECT_ERR
+        LDA #0
+        STA ZP_DSKSTAT
+        RTS
+DOSPROTECT_MISSING:
+        LDA #ERR_NOT_FOUND
+        STA ZP_DSKSTAT
+        RTS
+DOSPROTECT_ERR:
         LDA #ERR_DISK
         STA ZP_DSKSTAT
         RTS

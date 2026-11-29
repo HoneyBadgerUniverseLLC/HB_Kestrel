@@ -825,6 +825,14 @@ EXEC_STMT:
         LDY #>KW_CATALOG
         JSR TRY
         BCS DO_CATALOG
+        LDA #<KW_LOCK
+        LDY #>KW_LOCK
+        JSR TRY
+        BCS DO_LOCK
+        LDA #<KW_UNLOCK
+        LDY #>KW_UNLOCK
+        JSR TRY
+        BCS DO_UNLOCK
         LDA #<KW_LIST
         LDY #>KW_LIST
         JSR TRY
@@ -1967,6 +1975,9 @@ ERR_DOS:
 ERR_FILE_NOT_FOUND:
         LDA #E_FILE_NOT_FOUND
         JMP ERROR
+ERR_LOCKED:
+        LDA #E_LOCKED
+        JMP ERROR
 
 ERROR:
         STA B_ERRNUM
@@ -2106,9 +2117,27 @@ DO_CATALOG:
         CLC
         RTS
 
+DO_LOCK:
+        JSR PARSEFN
+        BCS ERR_BAD_FILENAME
+        JSR K_DOSLOCK
+        BNE DOS_FAULT
+        CLC
+        RTS
+
+DO_UNLOCK:
+        JSR PARSEFN
+        BCS ERR_BAD_FILENAME
+        JSR K_DOSUNLOCK
+        BNE DOS_FAULT
+        CLC
+        RTS
+
 DOS_FAULT:
         CMP #ERR_NOT_FOUND      ; a file the directory does not list is named as
-        BEQ ERR_FILE_NOT_FOUND  ; such; everything else is the disk's fault
+        BEQ ERR_FILE_NOT_FOUND  ; such
+        CMP #ERR_FILE_LOCKED         ; a file that refuses the operation is named as
+        BEQ ERR_LOCKED          ; such
         JMP ERR_DOS
 
 ; PARSEFN: the name in quotes after SAVE or LOAD goes to DOSNAME, upper case and
@@ -2668,6 +2697,8 @@ KW_DELETE: .asciiz "DELETE"
 KW_LOAD:   .asciiz "LOAD"
 KW_SAVE:   .asciiz "SAVE"
 KW_CATALOG: .asciiz "CATALOG"
+KW_LOCK:   .asciiz "LOCK"
+KW_UNLOCK: .asciiz "UNLOCK"
 KW_CLS:    .asciiz "CLS"
 KW_POKE:   .asciiz "POKE"
 KW_LIST:   .asciiz "LIST"
@@ -2792,6 +2823,7 @@ ERRTAB:
         .word M_NOFILE
         .word M_NOTYET
         .word M_TYPEMISMATCH
+        .word M_LOCKED
 
 M_NONE:      .asciiz "OK"
 M_NEXT:      .asciiz "NEXT WITHOUT FOR"
@@ -2817,6 +2849,7 @@ M_CONTINUE:  .asciiz "CAN'T CONTINUE"
 M_NOFILE:    .asciiz "NO FILE"
 M_NOTYET:    .asciiz "NOT IN THIS ROM YET"
 M_TYPEMISMATCH: .asciiz "TYPE MISMATCH"
+M_LOCKED:    .asciiz "FILE LOCKED"
 
         .include "def.inc"
         .include "ary.inc"

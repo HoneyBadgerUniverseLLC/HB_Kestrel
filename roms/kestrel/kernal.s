@@ -35,6 +35,8 @@
         jmp DOSDELETE           ; $E030
         jmp DOSSTATUS           ; $E033
         jmp DOSFORMAT           ; $E036
+        jmp DOSLOCK             ; $E039
+        jmp DOSUNLOCK           ; $E03C
 
 ; ---------------------------------------------------------------------------
 ; Reset, break and the frame
