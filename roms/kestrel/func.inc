@@ -29,10 +29,11 @@ FNCALL:
         LDX #0
 FNCALL_TRY:
         LDA FN_TABLE,X
-        BEQ FNCALL_MISS
         STA ZP_PTR2
         LDA FN_TABLE+1,X
         STA ZP_PTR2+1
+        ORA ZP_PTR2              ; the terminator is a zero word, not a zero
+        BEQ FNCALL_MISS          ; byte, because a name's low byte can be zero
         JSR MATCHKW
         BCS FNCALL_HIT
         LDA B_TMP3
@@ -156,7 +157,7 @@ FN_TABLE:
         .word FN_N_LEFT, FN_LEFT
         .word FN_N_RIGHT, FN_RIGHT
         .word FN_N_MID, FN_MID
-        .byte 0
+        .word 0
 
 FN_N_ABS:  .asciiz "ABS"
 FN_N_INT:  .asciiz "INT"
