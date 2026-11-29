@@ -148,6 +148,7 @@ DOSNAME     = $0710     ; the name a DOS call is looking for: 8, space padded.
                         ; otherwise write over the name it was told to find.
 SAVELEN     = $02FB     ; $02FB/$02FC, bytes still to write during a SAVE
 SAVEPOS     = $02FD     ; $02FD/$02FE, where the SAVE has got to
+FORMAT_ARMED = $0720    ; 1 when the first FORMAT has armed the confirmation
 DIRBUF      = $0300     ; both directory sectors, read and written as a unit
 DIRBUF_SIZE = 512
 VOLBUF      = $0500     ; the volume header, with the free-sector map

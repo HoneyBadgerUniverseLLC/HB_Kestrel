@@ -1947,6 +1947,7 @@ const KESTREL_WORDS: &[(&str, &str)] = &[
     ("SAVE \"NAME\"", "the program to the disk"),
     ("LOAD \"NAME\"", "the program from the disk"),
     ("CATALOG", "what is on the volume"),
+    ("FORMAT", "a blank volume — asks twice, it erases the disk"),
     ("PRINT", "expressions and strings, ? is shorthand"),
     ("INPUT", "a value from the keyboard"),
     ("GET", "one key, without waiting for Return"),
