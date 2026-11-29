@@ -41,7 +41,7 @@ READY.
 | `$0200`–`$02FF` | The input line |
 | `$0300`–`$06FF` | Kestrel DOS buffers: the directory, the volume header, one data sector |
 | `$0700`–`$070F` | The keyboard buffer the interrupt handler fills |
-| `$0710`–`$073F` | Workspace: the name a disk call is looking for, the SAVE's counters, the four `DEF FN` definitions |
+| `$0710`–`$073F` | Workspace: the name a disk call is looking for, the SAVE's counters, the format-arm flag, the four `DEF FN` definitions |
 | `$0740`–`$07FF` | The digits of a number on its way to the screen, and room to grow |
 | `$0801`–`$7EFF` | Program, variables and free memory |
 | `$7F00`–`$7F47` | BASIC's value stack: twelve levels of six bytes |
@@ -185,14 +185,15 @@ time (see `$0C`–`$11` above). Everything above that is Kestrel DOS, in the KER
   length, and the file's type.
 - **Sector 3 onwards** hold files: 252 bytes of data, a pointer to the next
   sector, and how much of this one is used.
-- A freshly formatted volume is named `KESWARP`. BASIC has no `FORMAT`; the disk
-  arrives formatted and is formatted again from the window's **Media ▸ Floppy
-  disk ▸ Format disk**.
+- A freshly formatted volume is named `KESWARP`. BASIC's `FORMAT` asks twice —
+  the first only warns that it erases the disk, and the second writes the blank
+  volume. A disk can also be formatted from the window's **Media ▸ Floppy disk ▸
+  Format disk**.
 
-From BASIC: `SAVE "NAME"`, `LOAD "NAME"`, `CATALOG`, and `DELETE` removes a line
-rather than a file. `CATALOG` lists the volume; a file that will not load reports
-its error on the `READY.` line — `?FILE NOT FOUND` when the directory has no such
-name.
+From BASIC: `SAVE "NAME"`, `LOAD "NAME"`, `CATALOG`, `FORMAT`, and `DELETE`
+removes a line rather than a file. `CATALOG` lists the volume; a file that will
+not load reports its error on the `READY.` line — `?FILE NOT FOUND` when the
+directory has no such name.
 
 Saving over a name that is already on the volume replaces it: the old file's
 sectors go back on the free map and its entry is cleared before the new one is
@@ -209,7 +210,7 @@ a number is stored in the program, and a line without one is run at once.
 
 | Group | Words |
 | --- | --- |
-| Program | `LIST [n]`, `RUN`, `NEW`, `DELETE n[,m]`, `SAVE "NAME"`, `LOAD "NAME"`, `CATALOG` |
+| Program | `LIST [n]`, `RUN`, `NEW`, `DELETE n[,m]`, `SAVE "NAME"`, `LOAD "NAME"`, `CATALOG`, `FORMAT` |
 | Output and input | `PRINT` (`?`), `INPUT`, `GET` |
 | Variables and data | `LET`, `DIM`, `READ`, `DATA`, `RESTORE` |
 | Control flow | `IF … THEN … ELSE`, `FOR … TO … STEP … NEXT`, `GOTO`, `GOSUB`, `RETURN`, `ON … GOTO`, `ON … GOSUB` |

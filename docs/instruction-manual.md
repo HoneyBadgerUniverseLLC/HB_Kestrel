@@ -188,7 +188,8 @@ set to; what is on the disk and the tape is the media's business.
 **Disks.** A disk image is the volume's sectors and nothing else — `131072`
 bytes for the Kestrel (512 × 256), `2097152` for the Kestrel 16 (4096 × 512).
 An image of any other size is refused, because half a disk is a worse lie than
-no disk. The 1982 machine's `FORMAT` names a fresh volume `KESWARP`; the 1992
+no disk. The 1982 machine's `FORMAT` asks twice — the first only warns that it
+erases the disk, and the second writes a fresh volume named `KESWARP`; the 1992
 one leaves the name blank until a way to pass one exists. Either can be formatted
 again from **Media ▸ Floppy disk ▸ Format disk**, or from the disk page of the
 settings.

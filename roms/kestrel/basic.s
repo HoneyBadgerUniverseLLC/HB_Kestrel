@@ -833,6 +833,10 @@ EXEC_STMT:
         LDY #>KW_UNLOCK
         JSR TRY
         BCS DO_UNLOCK
+        LDA #<KW_FORMAT
+        LDY #>KW_FORMAT
+        JSR TRY
+        BCS DO_FORMAT
         LDA #<KW_LIST
         LDY #>KW_LIST
         JSR TRY
@@ -1895,6 +1899,8 @@ LIST_EMPTY:
         RTS
 
 DO_NEW:
+        LDA #0                  ; a half-confirmed FORMAT does not survive NEW
+        STA FORMAT_ARMED
         JSR NEWPROG
         CLC
         RTS
@@ -2130,6 +2136,29 @@ DO_UNLOCK:
         BCS ERR_BAD_FILENAME
         JSR K_DOSUNLOCK
         BNE DOS_FAULT
+        CLC
+        RTS
+
+; FORMAT is destructive, so it asks twice: the first FORMAT arms the request and
+; warns; the second formats. NEW cancels the request, because it is the machine's
+; own "start over".
+DO_FORMAT:
+        LDA FORMAT_ARMED
+        BEQ DO_FORMAT_ARM
+        LDA #0
+        STA FORMAT_ARMED
+        JSR K_FORMAT
+        BNE DOS_FAULT
+        CLC
+        RTS
+DO_FORMAT_ARM:
+        LDA #1
+        STA FORMAT_ARMED
+        LDA #<TXT_FORMAT_WARN
+        STA ZP_STRPTR
+        LDA #>TXT_FORMAT_WARN
+        STA ZP_STRPTR+1
+        JSR K_PRINT
         CLC
         RTS
 
@@ -2699,6 +2728,7 @@ KW_SAVE:   .asciiz "SAVE"
 KW_CATALOG: .asciiz "CATALOG"
 KW_LOCK:   .asciiz "LOCK"
 KW_UNLOCK: .asciiz "UNLOCK"
+KW_FORMAT: .asciiz "FORMAT"
 KW_CLS:    .asciiz "CLS"
 KW_POKE:   .asciiz "POKE"
 KW_LIST:   .asciiz "LIST"
@@ -2749,7 +2779,7 @@ TXT_HELP:
         .byte 34
         .text "NAME"
         .byte 34
-        .text "  CATALOG"
+        .text "  CATALOG  FORMAT"
         .byte 13, 13
         .text "STATEMENTS"
         .byte 13
@@ -2797,6 +2827,12 @@ TXT_HELP:
         .byte 13, 13
         .text "TAPE  the monitor ROM has S and L"
         .byte 13, 13, 0
+
+TXT_FORMAT_WARN:
+        .text "FORMAT ERASES THE DISK"
+        .byte 13
+        .text "TYPE FORMAT AGAIN TO CONFIRM"
+        .byte 13, 0
 
 ERRTAB:
         .word M_NONE

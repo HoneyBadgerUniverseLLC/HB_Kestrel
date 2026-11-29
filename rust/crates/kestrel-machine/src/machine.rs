@@ -1433,6 +1433,45 @@ mod tests {
         let _ = std::fs::remove_file(&path);
     }
 
+    /// The 1982 machine's `FORMAT` is destructive, so BASIC asks twice: the
+    /// first FORMAT only arms the request and warns, and only a second FORMAT
+    /// touches the disk.
+    #[test]
+    fn the_1982_machine_asks_twice_before_it_formats() {
+        let path = std::env::temp_dir().join("kestrel-format-two-step.dsk");
+        let size = 512 * 256;
+        std::fs::write(&path, vec![0u8; size]).expect("a blank volume");
+
+        let mut machine = boot(Model::Kestrel);
+        machine.mount_disk_image(&path).expect("a disk in the drive");
+
+        machine.type_line_paced("FORMAT");
+        machine.run_frames(40);
+        let screen = machine.screen_text();
+        assert!(
+            screen.contains("FORMAT ERASES THE DISK"),
+            "the first FORMAT warns instead of writing:\n{screen}"
+        );
+        machine.save_disk_image(&path).expect("the volume written back");
+        assert_eq!(
+            std::fs::read(&path).expect("the volume to be read"),
+            vec![0u8; size],
+            "the first FORMAT did not touch the disk"
+        );
+
+        machine.type_line_paced("FORMAT");
+        machine.run_frames(40);
+        machine.save_disk_image(&path).expect("the volume written back");
+
+        let image = std::fs::read(&path).expect("the formatted volume");
+        assert_eq!(
+            &image[0..7],
+            b"HBDOS10",
+            "the second FORMAT wrote the signature"
+        );
+        let _ = std::fs::remove_file(&path);
+    }
+
     #[test]
     fn a_saved_program_outlives_the_machine_that_saved_it() {
         let path = std::env::temp_dir().join("kestrel-dos-round-trip.dsk");

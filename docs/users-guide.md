@@ -465,6 +465,7 @@ time. Everything above that is Kestrel DOS, in the KERNAL.
 | `CATALOG` | lists the volume, with an asterisk beside a protected file |
 | `LOCK "NAME"` | protects the file: `SAVE` over it and `DELETE "NAME"` are refused |
 | `UNLOCK "NAME"` | removes the protection |
+| `FORMAT` | writes a blank volume named `KESWARP` — it asks twice, because it erases the disk |
 | `DELETE n[,m]` | removes **lines** from the program, not files |
 
 Saving over a name that is already on the volume replaces it: the old file's
@@ -473,6 +474,11 @@ written, so a volume never holds two files of the same name. A protected file is
 the exception: a `SAVE` over it reports `FILE LOCKED` and leaves it alone, and
 `CATALOG` marks it with an asterisk so a locked file is visible before the write
 that would have lost it.
+
+`FORMAT` is the one command that cannot be undone, so BASIC does not do it on
+the first ask: the first `FORMAT` warns that it erases the disk and arms the
+request, and only a second `FORMAT` writes the blank volume. `NEW` cancels an
+armed request.
 
 A `LOAD` that cannot find its name reports on the `READY.` line:
 
