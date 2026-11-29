@@ -274,7 +274,7 @@ A disk image of any other size is refused when mounted.
 | Where | What |
 | --- | --- |
 | Sector 0 | The volume header: signature, volume name, sector count |
-| Sectors 1–2 | The directory: 32 entries of 16 bytes — name, first sector, length, type |
+| Sectors 1–2 | The directory: 32 entries of 16 bytes — name, first sector, length, type, and a lock flag |
 | Sector 3 on | Files: 252 bytes of data, a pointer to the next sector, and how much of this sector is used |
 
 The controller's status byte is the error report: `0` fine, `$80` no disk, `$81`

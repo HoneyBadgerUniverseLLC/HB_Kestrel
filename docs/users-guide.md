@@ -462,12 +462,17 @@ time. Everything above that is Kestrel DOS, in the KERNAL.
 | --- | --- |
 | `SAVE "NAME"` | writes the program to the volume |
 | `LOAD "NAME"` | reads it back, replacing what is in memory |
-| `CATALOG` | lists the volume |
+| `CATALOG` | lists the volume, with an asterisk beside a protected file |
+| `LOCK "NAME"` | protects the file: `SAVE` over it and `DELETE "NAME"` are refused |
+| `UNLOCK "NAME"` | removes the protection |
 | `DELETE n[,m]` | removes **lines** from the program, not files |
 
 Saving over a name that is already on the volume replaces it: the old file's
 sectors go back on the free map and its entry is cleared before the new one is
-written, so a volume never holds two files of the same name.
+written, so a volume never holds two files of the same name. A protected file is
+the exception: a `SAVE` over it reports `FILE LOCKED` and leaves it alone, and
+`CATALOG` marks it with an asterisk so a locked file is visible before the write
+that would have lost it.
 
 A `LOAD` that cannot find its name reports on the `READY.` line:
 

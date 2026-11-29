@@ -1508,6 +1508,61 @@ mod tests {
         let _ = std::fs::remove_file(&path);
     }
 
+    /// A locked file is protected on the 1982 machine: the catalogue marks it with
+    /// an asterisk, a SAVE over it is refused with FILE LOCKED, and UNLOCK lets the
+    /// same SAVE through, which a second machine proves by loading the new text.
+    #[test]
+    fn a_locked_file_refuses_save_and_is_marked_in_the_catalogue() {
+        let path = std::env::temp_dir().join("kestrel-lock.dsk");
+        std::fs::write(&path, vec![0u8; 512 * 256]).expect("a blank volume");
+
+        let mut machine = boot(Model::Kestrel);
+        machine.mount_disk_image(&path).expect("a disk in the drive");
+        machine.type_line_paced("10 PRINT \"FIRST\"");
+        machine.type_line_paced("SAVE \"TEST\"");
+        machine.run_frames(40);
+
+        machine.type_line_paced("LOCK \"TEST\"");
+        machine.run_frames(40);
+
+        machine.type_line_paced("CATALOG");
+        machine.run_frames(40);
+        assert!(
+            machine.screen_text().contains("TEST    *"),
+            "the catalogue marks a locked file with an asterisk:\n{}",
+            machine.screen_text()
+        );
+
+        machine.type_line_paced("10 PRINT \"SECOND\"");
+        machine.type_line_paced("SAVE \"TEST\"");
+        machine.run_frames(40);
+        assert!(
+            machine.screen_text().contains("FILE LOCKED"),
+            "a locked file refuses a save-over:\n{}",
+            machine.screen_text()
+        );
+
+        machine.type_line_paced("UNLOCK \"TEST\"");
+        machine.type_line_paced("SAVE \"TEST\"");
+        machine.run_frames(40);
+        machine.save_disk_image(&path).expect("the unlocked volume written back");
+
+        // A second machine proves the save-over went through after the unlock.
+        let mut again = boot(Model::Kestrel);
+        again.mount_disk_image(&path).expect("the volume");
+        again.type_line_paced("NEW");
+        again.type_line_paced("LOAD \"TEST\"");
+        again.type_line_paced("RUN");
+        again.run_frames(40);
+        assert!(
+            again.screen_text().lines().any(|row| row.trim() == "SECOND"),
+            "the save after UNLOCK stored the new program:\n{}",
+            again.screen_text()
+        );
+
+        let _ = std::fs::remove_file(&path);
+    }
+
     /// The allocator walks the free map a sector at a time, and the map routine
     /// hands back the *bit's* number in X rather than the sector's. A walk that
     /// counted in X lost its place at sector eight, where the bit is nought
