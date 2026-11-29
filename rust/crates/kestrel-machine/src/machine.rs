@@ -458,6 +458,38 @@ mod tests {
         }
     }
 
+    /// The function table is terminated by a zero word, not a zero byte, so a
+    /// function whose name sits at an address with a zero low byte is still
+    /// found. RIGHT$ is the one that has crossed a page as the ROM has grown.
+    #[test]
+    fn every_string_function_is_found() {
+        let mut machine = boot(Model::Kestrel);
+        machine.type_line_paced("20 A$=\"KESTREL\"");
+        machine.type_line_paced("30 PRINT LEFT$(A$,3)");
+        machine.type_line_paced("40 PRINT RIGHT$(A$,3)");
+        machine.type_line_paced("50 PRINT MID$(A$,3,3)");
+        machine.type_line_paced("60 PRINT VAL(\"123\")");
+        machine.type_line_paced("RUN");
+        machine.run_frames(800);
+        let screen = machine.screen_text();
+        assert!(
+            screen.lines().any(|row| row.trim() == "KES"),
+            "LEFT$:\n{screen}"
+        );
+        assert!(
+            screen.lines().any(|row| row.trim() == "REL"),
+            "RIGHT$:\n{screen}"
+        );
+        assert!(
+            screen.lines().any(|row| row.trim() == "STR"),
+            "MID$:\n{screen}"
+        );
+        assert!(
+            screen.lines().any(|row| row.trim() == "123"),
+            "VAL:\n{screen}"
+        );
+    }
+
     #[test]
     fn the_1982_machine_stores_and_runs_a_program() {
         let mut machine = boot(Model::Kestrel);
