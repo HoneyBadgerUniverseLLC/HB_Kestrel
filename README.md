@@ -1,4 +1,4 @@
-<p align="center"><img src="hb-classic-banner.svg" alt="HB Kestrel — The Kestrel virtual computer family; Honey Badger Universe" width="960"></p>
+<p align="center"><img src="hb-classic-banner.svg" alt="HB Kestrel — The Kestrel virtual computer family; Honey Badger Universe LLC" width="960"></p>
 
 # HB Kestrel — The Kestrel
 
@@ -144,4 +144,4 @@ The machines' own books are the long form of the language and hardware chapters:
 
 ## License
 
-[MIT](LICENSE). Part of the Honey Badger Universe. See [CONTRIBUTING.md](CONTRIBUTING.md) for maintenance and contribution guidance.
+[MIT](LICENSE). Part of the Honey Badger Universe LLC. See [CONTRIBUTING.md](CONTRIBUTING.md) for maintenance and contribution guidance.

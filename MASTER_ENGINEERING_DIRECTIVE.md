@@ -1,7 +1,7 @@
 # HB COMPUTERS — MASTER ENGINEERING DIRECTIVE
 
 **Project:** HB Computers
-**Organization:** Honey Badger Universe
+**Organization:** Honey Badger Universe LLC
 **Repository:** <https://github.com/James-HoneyBadger/HB_Computers>
 **License:** MIT
 **Development model:** Independent, community-friendly, local-first FOSS
@@ -478,7 +478,7 @@ Stages are logical priorities, not rigid barriers.
 
 Focused, comprehensible commits. Keep work-in-progress synchronized to
 appropriate GitHub branches. Do not force-push over maintainer work or rewrite
-public history. Do not modify unrelated Honey Badger Universe repositories.
+public history. Do not modify unrelated Honey Badger Universe LLC repositories.
 Review existing branches before creating redundant ones. Preserve the default
 branch as coherent and buildable. Integrate completed work through the
 established maintainer-approved workflow. Do not publish a release, create tags
