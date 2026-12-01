@@ -2,6 +2,8 @@
 
 # HB Kestrel — The Kestrel
 
+*Honey Badger Universe LLC*
+
 Two fictional home computers — one from 1982, one from 1992 — and the emulator
 that runs both.
 
