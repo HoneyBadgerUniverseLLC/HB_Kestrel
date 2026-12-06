@@ -145,3 +145,5 @@ The machines' own books are the long form of the language and hardware chapters:
 ## License
 
 [MIT](LICENSE). Part of the Honey Badger Universe LLC. See [CONTRIBUTING.md](CONTRIBUTING.md) for maintenance and contribution guidance.
+
+Part of the [Honey Badger Universe workshop](https://github.com/James-HoneyBadger/James-HoneyBadger#philosophy--open-source-commitment). Built for curiosity; shared for anyone interested.
