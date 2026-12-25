@@ -10,3 +10,5 @@ Two fictional home computers: the 6502-based Kestrel (1982) and its 65816 succes
 ```
 
 [Quick start](QUICKSTART.md) | [Kestrel manual](docs/kestrel/README.md) | [Kestrel 16 manual](docs/kestrel16/README.md) | [MIT license](LICENSE)
+
+Maintained by Honey Badger Universe LLC. Existing copyright, license grants and third-party notices remain in effect.
