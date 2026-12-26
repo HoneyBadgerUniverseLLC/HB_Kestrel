@@ -2,6 +2,8 @@
 
 # HB Kestrel
 
+[Project Wiki](https://github.com/HoneyBadgerUniverseLLC/HB_Kestrel/wiki)
+
 Two fictional home computers: the 6502-based Kestrel (1982) and its 65816 successor, Kestrel 16 (1992). Includes an emulator, BASIC, assemblers, ROMs and sample programs.
 
 ```sh
