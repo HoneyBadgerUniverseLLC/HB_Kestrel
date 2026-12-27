@@ -2170,7 +2170,7 @@ fn apply_theme(ctx: &egui::Context) {
     visuals.window_fill = PANEL;
     visuals.extreme_bg_color = BG;
     visuals.faint_bg_color = RAISED;
-    visuals.code_bg_color = RAISED;
+    visuals.code.bg_color = RAISED;
     visuals.window_stroke = Stroke::new(1.0, EDGE);
     visuals.window_corner_radius = CornerRadius::same(10);
     visuals.menu_corner_radius = CornerRadius::same(8);
